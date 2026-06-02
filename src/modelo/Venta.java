@@ -23,7 +23,7 @@ public class Venta {
 
     public void agregar() {
         try {
-            conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "INSERT INTO ventas (folio, fecha, subtotal, total) " +
@@ -42,7 +42,7 @@ public class Venta {
 
     public void buscar() {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "SELECT * FROM ventas WHERE folio = '" + this.folio + "'";
@@ -70,7 +70,7 @@ public class Venta {
 
     public void actualizar() {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "UPDATE ventas SET fecha = '" + this.fecha + "', subtotal = " + this.subtotal + 
@@ -90,7 +90,7 @@ public class Venta {
 
     public void eliminar() {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "DELETE FROM ventas WHERE folio = '" + this.folio + "'";
@@ -113,7 +113,7 @@ public class Venta {
 
     public void descontar(String tablaProducto, String idProducto, int cantidadComprada) {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "UPDATE " + tablaProducto + " SET stock = stock - " + cantidadComprada + 

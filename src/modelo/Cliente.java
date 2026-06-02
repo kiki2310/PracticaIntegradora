@@ -19,7 +19,7 @@ public class Cliente extends Persona {
 	@Override
     public void agregar() {
         try {
-            conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "INSERT INTO clientes (nombre, telefono, correoElectronico) " +
@@ -39,7 +39,7 @@ public class Cliente extends Persona {
 	@Override
     public void buscar() {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "SELECT * FROM clientes WHERE correoElectronico = '" + this.correoElectronico + "'";
@@ -60,7 +60,7 @@ public class Cliente extends Persona {
 
     public void buscar(String nombreBusqueda) {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "SELECT * FROM clientes WHERE nombre = '" + nombreBusqueda + "'";
@@ -82,7 +82,7 @@ public class Cliente extends Persona {
     @Override
     public void actualizar() {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "UPDATE clientes SET " +
@@ -105,7 +105,7 @@ public class Cliente extends Persona {
     @Override
     public void eliminar() {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "DELETE FROM clientes WHERE correoElectronico = '" + this.correoElectronico + "'";

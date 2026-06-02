@@ -22,7 +22,7 @@ public class Calzado extends Producto{
 	@Override
     public void agregar() {
         try {
-            conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "INSERT INTO calzado (id, descripcion, marca, precioCompra, precioVenta, stock, numeroMedida, material, tipoCalzado) " +
@@ -42,7 +42,7 @@ public class Calzado extends Producto{
 	@Override
     public void buscar() { 
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "SELECT * FROM calzado WHERE id = '" + this.id + "'";
@@ -70,7 +70,7 @@ public class Calzado extends Producto{
 
     public void buscar(String descripcionBusqueda) {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "SELECT * FROM calzado WHERE descripcion = '" + descripcionBusqueda + "'";
@@ -94,7 +94,7 @@ public class Calzado extends Producto{
     @Override
     public void actualizar() {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "UPDATE calzado SET descripcion = '" + this.descripcion + "', marca = '" + this.marca + 
@@ -117,7 +117,7 @@ public class Calzado extends Producto{
     @Override
     public void eliminar() {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "DELETE FROM calzado WHERE id = '" + this.id + "'";

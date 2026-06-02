@@ -22,7 +22,7 @@ public class Proveedor extends Persona {
 	@Override
     public void agregar() {
         try {
-            conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "INSERT INTO proveedores (nombre, telefono, empresa, rfc, direccion) " +
@@ -42,7 +42,7 @@ public class Proveedor extends Persona {
 	@Override
     public void buscar() {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "SELECT * FROM proveedores WHERE rfc = '" + this.rfc + "'";
@@ -71,7 +71,7 @@ public class Proveedor extends Persona {
 
     public void buscar(String nombreBusqueda) {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "SELECT * FROM proveedores WHERE nombre = '" + nombreBusqueda + "'";
@@ -98,7 +98,7 @@ public class Proveedor extends Persona {
     @Override
     public void actualizar() {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "UPDATE proveedores SET " +
@@ -123,7 +123,7 @@ public class Proveedor extends Persona {
     @Override
     public void eliminar() {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "DELETE FROM proveedores WHERE rfc = '" + this.rfc + "'";

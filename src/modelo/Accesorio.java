@@ -20,7 +20,7 @@ public class Accesorio extends Producto{
 	@Override
     public void agregar() {
         try {
-            conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             int tallaUnicaBit = this.esTallaUnica ? 1 : 0;
@@ -43,7 +43,7 @@ public class Accesorio extends Producto{
 	@Override
     public void buscar() { 
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "SELECT * FROM accesorios WHERE id = '" + this.id + "'";
@@ -77,7 +77,7 @@ public class Accesorio extends Producto{
 	
 	public void buscar(String descripcionBusqueda) {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "SELECT * FROM accesorios WHERE descripcion = '" + descripcionBusqueda + "'";
@@ -103,7 +103,7 @@ public class Accesorio extends Producto{
 	@Override
     public void actualizar() {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             int tallaUnicaBit = this.esTallaUnica ? 1 : 0;
@@ -128,7 +128,7 @@ public class Accesorio extends Producto{
 	@Override
     public void eliminar() {
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "DELETE FROM accesorios WHERE id = '" + this.id + "'";

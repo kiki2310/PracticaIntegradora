@@ -24,7 +24,7 @@ public class Empleado extends Persona {
 	//agregar
 	@Override
 	public void agregar() {
-		conexionBD db = new conexionBD();
+		ConexionBD db = new ConexionBD();
 		try (Connection con = db.getConexion()){
 			String sql = "INSERT INTO empleados (nombre, telefono, usuario, contrasena, turno, puesto) " +
                     "VALUES ('" + this.nombre + "', '" + this.telefono + "', '" + this.usuario + 
@@ -45,7 +45,7 @@ public class Empleado extends Persona {
     @Override
     public void buscar() {
         try {
-            conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "SELECT * FROM empleados WHERE usuario = '" + this.usuario + "'";
@@ -66,7 +66,7 @@ public class Empleado extends Persona {
 
     public void buscar(String nombreBusqueda) {
         try {
-            conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "SELECT * FROM empleados WHERE nombre = '" + nombreBusqueda + "'";
@@ -88,7 +88,7 @@ public class Empleado extends Persona {
     @Override
     public void actualizar() {
         try {
-            conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "UPDATE empleados SET " +
@@ -118,7 +118,7 @@ public class Empleado extends Persona {
 	@Override
 	public void eliminar() {
         try {
-            conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "DELETE FROM empleados WHERE usuario = '" + this.usuario + "'";
@@ -143,7 +143,7 @@ public class Empleado extends Persona {
         boolean accesoConcedido = false; 
         
         try {
-        	conexionBD db = new conexionBD();
+        	ConexionBD db = new ConexionBD();
             Connection con = db.getConexion();
             
             String sql = "SELECT * FROM empleados WHERE usuario = '" + this.usuario + "' AND contrasena = '" + this.contrasena + "'";

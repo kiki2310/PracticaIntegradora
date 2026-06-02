@@ -5,12 +5,12 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
 
-public class conexionBD {
+public class ConexionBD {
 
     private String bd = "CrudStore";
     private String url = "jdbc:sqlserver://localhost:1433;databaseName=" + bd + ";encrypt=true;trustServerCertificate=true;";
     private String user = "sa";
-    private String password = "12345";
+    private String password = "jffp1234";
     
     private Connection con = null;
 
